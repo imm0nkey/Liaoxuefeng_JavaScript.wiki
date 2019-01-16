@@ -44,9 +44,10 @@ JavaScript不区分整数和浮点数，统一用Number表示
 在其他语言中，也有类似JavaScript的`null`的表示，例如Java也用`null`，Swift用`nil`，Python用`None`表示  
 `undefined`表示值未定义  
 区分两者的意义不大，大多数情况下，我们都应该用`null`，`undefined`仅仅在判断函数参数是否传递的情况下有用  
-[imiyar]undefined是一种数据类型，只有一个值属于这种数据类型，就是undefined:  
+[imiyar]：undefined是一种数据类型，只有一个值属于这种数据类型，就是undefined  
 `Null == undefined; // true`  
-`Null === undefined; // false`
+`Null === undefined; // false`  
+
 ### 数组  
 JavaScript的数组可以包括任意数据类型：
 `[1, 2, 3.14, 'Hello', null, true];`
