@@ -19,7 +19,7 @@ JavaScript不区分整数和浮点数，统一用Number表示
 ### 字符串  
 以单引号`''`或双引号`""`括起来的任意文本  
 ### 布尔值  
-`true`、`false`两种值  
+`true`和`false`两种值  
 `&&`与运算，只有所有都为`true`，`&&`运算结果才是`true`  
 `||`或运算，只要其中有一个为`true`，`||`运算结果就是`true`  
 `!`非运算，单目运算符，把`true`变成`false`，`false`变成`true`    
@@ -27,38 +27,122 @@ JavaScript不区分整数和浮点数，统一用Number表示
 `==`会自动转换数据类型再比较，很多时候会得到非常诡异的结果  
 `===`不会自动转换数据类型，如果数据类型不一致，返回`false`，如果一致，再比较  
 由于JavaScript这个设计缺陷，不要使用`==`比较，始终坚持使用`===`比较  
-   
+![Image text](https://github.com/imm0nkey/Img_Storage/blob/master/2.jfif)  
 `NaN`特殊的Number与所有其他值都不相等，包括它自己：  
-`NaN === NaN; // false`  
+```JavaScript
+NaN === NaN; // false
+```
 唯一能判断`NaN`的方法是通过`isNaN()`函数：  
-`isNaN(NaN); // true`  
-  
+```JavaScript
+isNaN(NaN); // true
+```
+![Image text](https://github.com/imm0nkey/Img_Storage/blob/master/1.jfif)   
 注意浮点数的相等比较：  
-`1 / 3 === (1 - 2 / 3); // false`
+```JavaScript
+1 / 3 === (1 - 2 / 3); // false
+```
 不是JavaScript的设计缺陷  
 浮点数在运算过程中会产生误差，因为计算机无法精确表示无限循环小数  
 要比较两个浮点数是否相等，只能计算他们之差的绝对值，看是否小于某个阈值：  
-`Math.abs(1 / 3 - (1 - 2 / 3)) < 0.0000001; // true`
+```JavaScript
+Math.abs(1 / 3 - (1 - 2 / 3)) < 0.0000001; // true
+```
 ### null和undefined  
 `null`表示一个"空"的值，和`0`以及空字符串`' '`不同，`0`是一个数值，`' '`表示长度为0的字符串，而`null`表示"空"    
 在其他语言中，也有类似JavaScript的`null`的表示，例如Java也用`null`，Swift用`nil`，Python用`None`表示  
 `undefined`表示值未定义  
 区分两者的意义不大，大多数情况下，我们都应该用`null`，`undefined`仅仅在判断函数参数是否传递的情况下有用  
 [imiyar]：undefined是一种数据类型，只有一个值属于这种数据类型，就是undefined  
-`Null == undefined; // true`  
-`Null === undefined; // false`  
-
+```JavaScript
+Null == undefined; // true  
+Null === undefined; // false
+```   
+![Image text](https://github.com/imm0nkey/Img_Storage/blob/master/3.jfif)  
 ### 数组  
-JavaScript的数组可以包括任意数据类型：
-`[1, 2, 3.14, 'Hello', null, true];`
-另一种创建数组的方法是通过`Array()`函数实现：  
-`new Array(1, 2, 3); // 创建了数组[1, 2, 3]`  
+JavaScript的数组可以包括任意数据类型：  
+```JavaScript
+[1, 2, 3.14, 'Hello', null, true];
+```
+另一种创建数组的方法是通过`Array()`函数实现：    
+```JavaScript
+new Array(1, 2, 3); // 创建了数组[1, 2, 3]
+``` 
 强烈建议直接使用`[]`  
-数组的元素可以通过索引来访问，索引的起始值为`0`
-### 对象 
+数组的元素可以通过索引来访问，索引的起始值为`0`    
+
+01/17/2018
+### 对象   
+JavaScript的对象是一组由键-值组成的无序集合：  
+```JavaScript
+var person = {
+    name: 'Bob',   
+    age: 20,     
+    tags: ['js', 'web', 'mobile'],   
+    city: 'Beijing',   
+    hasCar: true,    
+    zipcode: null   
+};
+```  
+JavaScript对象的键都是字符串类型，值可以是任意数据类型
+上述`person`对象一共定义了6个键值对，其中每个键又称为对象的属性   
+```JavaScript
+对象变量.属性名  
+person.name; // 'Bob'  
+person.zipcode; // null
+```  
 ### 变量  
-### strict模式 
+变量不仅可以是数字，还可以是任意数据类型  
+变量名是大小写英文、数字、`$`和`_`的组合，且不能用数字开头  
+变量名也不能是JavaScript的关键字，如`if`、`while`等  
+申明一个变量用`var`语句：  
+```JavaScript
+var a; // 申明了变量a，此时a的值为undefined
+var $b = 1; // 申明了变量$b，同时给$b赋值，此时$b的值为1
+var s_007 = '007'; // s_007是同一个字符串
+var Answer = true; // Answer是一个布尔值true
+var t = null; // t的值是null
+```
+同一变量可以反复赋值，而且可以是不同类型的变量，但只能用`var`申明一次  
+动态语言：变量本身类型不固定的语言  
+静态语言：在定义变量时必须指定变量类型，如果赋值的时候类型不匹配，就会报错  
+Java是静态语言，和静态语言相比，动态语言更灵活  
+要显示变量的内容，可以用`console.log(x)`    
+使用`console.log()`代替`alert()`的好处就是可以避免弹出对话框
+### strict模式   
+如果一个变量没有通过`var`申明就被使用，那么该变量就自动被申明为全局变量：
+```JavaScript
+i = 10; // i现在是全局变量
+```
+在同一个页面的不同的JavaScript文件中，如果都不用`var`申明，恰好都使用了变量`i`，将造成变量`i`互相影响   
+使用`var`申明的变量不是全局变量，范围被限制在该变量被申明的函数体内，同名变量在不同函数体内互不冲突   
+在strict模式下运行的JavaScript代码，强制通过`var`申明变量，未使用`var`申明变量就使用的，将导致运行错误   
+启用strict模式的方法是在JavaScript代码第一行写上：    
+```JavaScript
+'use strict';
+```
+测试浏览器是否支持strict模式：
+```
+'use strict'
+// 如果浏览器支持strict模式，下面的代码将报ReferenceError错误：  
+abc = 'Hello, world'; 
+console.log(abc);
+``` 
+在本地Console中运行，如果浏览器不报错，说明浏览器太古老了   
+所有JavaScript代码都应该使用strict模式
 ## 1.3.字符串  
 ## 1.4.数组  
 ## 1.5.对象
+## 1.6.条件判断
+## 1.7.循环
+## 1.8.Map和Set
+## 1.9.iterable
 # 2.函数
+# 3.标准对象
+# 4.面向对象编程
+# 5.浏览器
+# 6.jQuery
+# 7.错误处理
+# 8.underscore
+# 9.Node.js
+# 10.React
+# 11.期末总结
