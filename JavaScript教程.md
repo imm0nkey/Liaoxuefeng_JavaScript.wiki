@@ -197,14 +197,37 @@ s[7]; // 'w'
 s[12]; // '!'
 s[13]; // undefined 超出范围的索引不会报错，但一律返回undefined
 ```  
-**【需要特别注意的是，字符串是不可变的】**  
-如果对字符串的某个索引赋值，不会有任何错误，但是也没有任何效果：
-  
-JavaScript为字符串提供了
-`toUpperCase()`把一个字符串全部变为大写    
-`toLowerCase`  
-`idexOf`  
-`substring`    
+【**需要特别注意的是，字符串是不可变的**】  
+如果对字符串的某个索引赋值，不会有任何错误，但是也没有任何效果：  
+```JavaScript
+var s = 'Test';
+s[0] = 'X';
+alert(s); // s仍然为'Test'
+```  
+JavaScript为字符串提供了一些方法，【**注意**】，调用这些方法本身不会改变原有字符串的内容，而是返回一个新字符串：     
+`toUpperCase()`把一个字符串全部变为大写：    
+```JavaScript
+var s = 'Hello';
+s.toUpperCase(); // 返回'HELLO'
+```    
+`toLowerCase()`把一个字符串全部变为小写：    
+```JavaScript
+var s = 'Hello';
+var lower = s.toLowerCase(); // 返回'hello'并赋值给变量lower
+lower; // 'hello'
+```    
+`indexOf()`搜索指定字符串【**首次**】出现的位置：  
+```JavaScript
+var s = 'hello, world';
+s.indexOf('world'); // 返回7
+s.indexOf(World); // 没有找到指定的子串，返回-1
+```
+`substring()`返回指定索引区间的子串：    
+```JavaScript
+var s = 'hello, world'
+s.substring(0, 5); // 从索引0开始到5（不包括5），返回'hello'
+s.substring(7); // 从索引7开始到结束，返回'world'
+```
 ## 1.4.数组  
 ## 1.5.对象
 ## 1.6.条件判断
