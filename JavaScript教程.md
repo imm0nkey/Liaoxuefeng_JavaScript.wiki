@@ -128,8 +128,83 @@ abc = 'Hello, world';
 console.log(abc);
 ``` 
 在本地Console中运行，如果浏览器不报错，说明浏览器太古老了   
-所有JavaScript代码都应该使用strict模式
-## 1.3.字符串  
+所有JavaScript代码都应该使用strict模式  
+  
+01/18/2018
+## 1.3.字符串    
+字符串是用`''`或`""`括起来的字符表示  
+如果`'`本身也是字符，可以用`""`括起来  
+转义字符`\`，`\n`换行，`\t`制表符，字符`\`本身也要转义，`\\`表示字符是`\`  
+ASCII字符以`\x##`形式的十六进制表示：
+```JavaScript
+'\x41'; // 完全等同于 'A'
+```
+Unicode字符用`\u####`表示：
+```JavaScript
+'\u4e2d\u6587'; // 完全等同于 '中文'
+```
+### 多行字符串  
+多行字符串用反引号表示：
+```JavaScript
+`这是一个
+多行
+字符串`;
+```
+测试浏览器是否支持ES6标准：
+```JavaScript
+// 如果或浏览器不支持ES6，将报SyntaxError错误：
+console.log(`多行
+字符串
+测试`);
+```
+### 模板字符串  
+可以用`+`号连接多个字符串：
+```JavaScript
+var name = '小明';
+var age = 20;
+var message = '你好，' + name + '，你今年' + age + '岁了！';
+alert(message);
+```
+ES6新增的模板字符串，会自动替换字符串中的变量：
+```JavaScript
+var name = '小明';
+var age = 20;
+var message = '你好，${name}，你今年${age}岁了！';
+alert(message);
+```
+测试浏览器是否支持ES6模板字符串：  
+```JavaScript
+'use strict';
+
+// 如果浏览器支持模板字符串，将会替换字符串内部的变量：
+var name = '小明';
+var age = 20;
+console.log('你好，${name}，你今年${age}岁了！');
+```
+### 操作字符串  
+字符串常见操作：  
+```JavaScript
+var s = 'Hello, world!';
+s.length; // 13
+```
+获取字符串某个指定位置的字符：
+```JavaScript
+var s = 'Hello, world!';
+  
+s[0]; // 'H'
+s[6]; // ' '
+s[7]; // 'w'
+s[12]; // '!'
+s[13]; // undefined 超出范围的索引不会报错，但一律返回undefined
+```  
+**【需要特别注意的是，字符串是不可变的】**  
+如果对字符串的某个索引赋值，不会有任何错误，但是也没有任何效果：
+  
+JavaScript为字符串提供了
+`toUpperCase()`把一个字符串全部变为大写    
+`toLowerCase`  
+`idexOf`  
+`substring`    
 ## 1.4.数组  
 ## 1.5.对象
 ## 1.6.条件判断
