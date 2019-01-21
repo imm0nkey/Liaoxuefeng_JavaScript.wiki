@@ -246,13 +246,74 @@ arr; // arr变为[1, 2, 3, undefined, undefined, undefined]
 arr.length = 2;
 arr; // arr变为[1, 2]
 ```
-  
+`Array`可以通过索引把对应的元素修改为新的值：  
+```JavaScript
+var arr = ['A', 'B', 'C'];
+arr[1] = 99;
+arr; // arr现在变为['A', 99, 'C']
+```
+【**注意**】，通过索引赋值超过了范围，同样会引起`Array`大小的变化：
+```JavaScript
+var arr = [1, 2, 3];
+arr[5] = 'x';
+arr; // arr变为[1, 2, 3, undefined, undefined, 'x']
+```
+不建议直接修改`Array`大小，访问索引时要确保索引不会越界
 ### indexOf
-### slice
+`Array`也可以通过`indexOf()`来搜索一个制定的元素位置：
+```JavaScript
+var arr = [10, 20, '30', 'xyz'];
+arr.indexOf(10); // 元素10的索引为0
+arr.indexOf(20); // 元素20的索引为1
+arr.indexOf(30); // 元素30没有找到，返回-1
+arr.indexOf('30'); // 元素'30'的索引为2
+```
+【**注意**】，数字`30`和字符串`'30'`是不同元素
+### slice  
+对应String的`substring()`版本，截取`Array`的部分元素，然后返回一个新的`Array`：    
+```JavaScript
+var arr = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+arr.slice(0, 3); // 从索引0开始，到索引3结束，但不包括索引3：['A', 'B', 'C']
+arr.slice(3); // 从索引3开始到结束：['D', 'E', 'F', 'G']
+```
+不给`slice()`传递任何参数，会从头到尾截取所有元素，可以很容易地复制一个`Array`：  
+```JavaScript
+var arr = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+var aCopy = arr.slice();
+aCopy; // ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+aCopy === arr; // false;
+```
 ### push和pop
-### unshift和shift
-
-
+`push()`向`Array`末尾添加若干元素，`pop()`把`Array`最后一个元素删除掉：
+```JavaScript
+var arr = [1, 2];
+arr.push('A', 'B'); // 【**返回Array新的长度：4**】
+arr; // [1, 2, 'A', 'B']
+arr.pop(); // 【**pop()返回'B'**】
+arr; // [1, 2, 'A']
+arr.pop(); arr.pop(); arr.pop(); // 连续pop 3次，返回1
+arr; // []
+arr.pop(); // 空数组继续pop不会报错，而是返回undefined
+arr; // []
+```
+### unshift和shift  
+使用`unshift()`往`Array`头部添加若干元素，用`shift()`把`Array`的第一个元素删掉；
+```JavaScript
+var arr = [1, 2];
+arr.unshift('A', 'B'); // 返回Array新的长度：4
+arr; // ['A', 'B', 1, 2]
+arr.shift(); // 'A'
+arr; // ['B', 1, 2]
+arr.shift(); arr.shift(); arr.shift(); // 连续shift 3次
+arr; // []
+arr.shift(); // 空数组继续shift不会报错，而是返回undefined
+arr; // []
+```
+### sort
+### reverse
+### splice
+### concat
+### join
 ## 1.5.对象
 ## 1.6.条件判断
 ## 1.7.循环
