@@ -227,8 +227,32 @@ s.indexOf(World); // 没有找到指定的子串，返回-1
 var s = 'hello, world'
 s.substring(0, 5); // 从索引0开始到5（不包括5），返回'hello'
 s.substring(7); // 从索引7开始到结束，返回'world'
-```
+```  
+
+02/21/2018
 ## 1.4.数组  
+JavaScript的`Array`可以包含任意数据类型，并通过索引来访问每个元素
+`length`属性取得`Array`长度：
+```JavaScript
+var arr = [1, 2, 3.14, 'Hello', null, true];
+arr.length; // 6
+```
+【**注意**】，直接给`Array`的`length`赋一个新的值会导致`Array`大小的变化：
+```JavaScript
+var arr = [1, 2, 3];
+arr.length; // 3
+arr.length = 6;
+arr; // arr变为[1, 2, 3, undefined, undefined, undefined]
+arr.length = 2;
+arr; // arr变为[1, 2]
+```
+  
+### indexOf
+### slice
+### push和pop
+### unshift和shift
+
+
 ## 1.5.对象
 ## 1.6.条件判断
 ## 1.7.循环
