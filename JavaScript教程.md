@@ -336,11 +336,37 @@ arr; // ['Microsoft', 'Apple', 'Google', 'Facebook', 'Oracle']
 arr.splice(2, 2); // ['Google', 'Facebook']
 arr; // ['Microsoft', 'Apple', 'Oracle']
 // 只添加，不删除：
-arr.splice(2, 0, 'Google', 'Facebook'); // 返回[]，因为没有删除任何元素
-arr; // ['Microsoft', 'Apple', 'Google', 'Facebook', 'Oracle']
+arr.splice(2, 0, 'Google', 'Facebook'); // 返回[]，因为没有删除任何元素  
+arr; // ['Microsoft', 'Apple', 'Google', 'Facebook', 'Oracle']  
 ```
-### concat
+### concat    
+把当前`Array`和另一个`Array`连接起来，并返回一个新的`Array`：   
+```JavaScript 
+var arr = ['A', 'B', 'C'];
+var added = arr.concat([1, 2, 3]);
+added; // ['A', 'B', 'C', 1, 2, 3]
+arr; // ['A', 'B', 'C']
+```
+【注意】，`concat`并么欸有修改当前`Array`，而是返回一个新的`Array`  
+`concat()`可以接收任意个元素和`Array`，并且自动把`Array`拆开，然后全部添加到新的`Array`里：  
+```JavaScript
+var arr = ['A', 'B', 'C'];
+arr.concat(1, 2, [3, 4]); // ['A', 'B', 'C', 1, 2, 3, 4]
+```  
 ### join
+把当前`Array`的每一个元素都用指定的字符串连接起来，然后返回连接后的字符串：  
+```JavaScript
+var arr = ['A', 'B', 'C', 1, 2, 3];
+arr.join('-'); // 'A-B-C-1-2-3'
+```
+如果`Array`的元素不是字符串，将自动转换为字符串后再连接
+### 多维数组
+如果数组的某个元素又是一个`Array`，则可以形成多维数组：
+```JavaScript
+var arr = [[1, 2, 3], [400, 500, 600], '-'];
+arr[1][1]; // 500
+```
+上述`Array`包含3个元素，其中头两个元素本身也是`Array`
 ## 1.5.对象
 ## 1.6.条件判断
 ## 1.7.循环
