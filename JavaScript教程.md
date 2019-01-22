@@ -287,9 +287,9 @@ aCopy === arr; // false;
 `push()`向`Array`末尾添加若干元素，`pop()`把`Array`最后一个元素删除掉：
 ```JavaScript
 var arr = [1, 2];
-arr.push('A', 'B'); // 【**返回Array新的长度：4**】
+arr.push('A', 'B'); // 返回Array新的长度：4
 arr; // [1, 2, 'A', 'B']
-arr.pop(); // 【**pop()返回'B'**】
+arr.pop(); // 'B'
 arr; // [1, 2, 'A']
 arr.pop(); arr.pop(); arr.pop(); // 连续pop 3次，返回1
 arr; // []
@@ -304,14 +304,41 @@ arr.unshift('A', 'B'); // 返回Array新的长度：4
 arr; // ['A', 'B', 1, 2]
 arr.shift(); // 'A'
 arr; // ['B', 1, 2]
-arr.shift(); arr.shift(); arr.shift(); // 连续shift 3次
+arr.shift(); arr.shift(); arr.shift(); // 连续shift 3次，返回2
 arr; // []
 arr.shift(); // 空数组继续shift不会报错，而是返回undefined
 arr; // []
 ```
-### sort
+   
+01/22/2019
+### sort  
+`sort()`可以对当前`Array`进行排序，会直接修改当前`Array`的元素位置，直接调用时，按照默认顺序排序：
+```JavaScript
+var arr = ['B', 'C', 'A'];
+arr.sort();
+arr; // ['A', 'B', 'C']
+```
 ### reverse
+反转整个元素：
+```JavaScript
+var arr = ['one', 'two', 'three'];
+arr.reverse();
+arr; // ['three', 'two', 'one']
+```
 ### splice
+`splice()`方法是修改`Array`的【万能方法】，可以从指定的索引开始删除若干元素，然后再从该位置添加若干元素：  
+```JavaScript
+var arr = ['Microsoft', 'Apple', 'Yahoo', 'AOL', 'Excite', 'Oracle'];
+// 从索引2开始删除3个元素，然后再添加两个元素：
+arr.splice(2, 3, 'Google', 'Facebook'); // 返回删除的元素 ['Yahoo', 'AOL', 'Excite']
+arr; // ['Microsoft', 'Apple', 'Google', 'Facebook', 'Oracle']
+// 只删除，不添加：
+arr.splice(2, 2); // ['Google', 'Facebook']
+arr; // ['Microsoft', 'Apple', 'Oracle']
+// 只添加，不删除：
+arr.splice(2, 0, 'Google', 'Facebook'); // 返回[]，因为没有删除任何元素
+arr; // ['Microsoft', 'Apple', 'Google', 'Facebook', 'Oracle']
+```
 ### concat
 ### join
 ## 1.5.对象
